@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SnapStudio — Photo & Video Editor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">✦</span> SnapStudio</a>
+    <div class="top-actions">
+      <button class="btn ghost" id="newProjectBtn">New project</button>
+      <button class="btn primary" id="saveBtn">↓ Save image</button>
+    </div>
+  </header>
+
+  <main class="app">
+    <aside class="sidebar">
+      <div class="side-heading">YOUR WORKSPACE</div>
+      <button class="nav-item active" data-panel="media">▧ <span>Media</span></button>
+      <button class="nav-item" data-panel="filters">◐ <span>Filters</span></button>
+      <button class="nav-item" data-panel="text">T <span>Text</span></button>
+      <button class="nav-item" data-panel="emoji">☺ <span>Emoji</span></button>
+      <button class="nav-item" data-panel="music">♫ <span>Music</span></button>
+      <button class="nav-item" data-panel="effects">✧ <span>Effects</span></button>
+      <button class="nav-item" data-panel="draw">✎ <span>Draw</span></button>
+      <button class="nav-item" data-panel="ai">✦ <span>AI tools</span></button>
+      <div class="sidebar-bottom">
+        <button class="nav-item" id="videoModeBtn">▶ <span>Video maker</span></button>
+        <button class="nav-item" id="shareBtn">↗ <span>Post / Share</span></button>
+      </div>
+    </aside>
+
+    <section class="workspace">
+      <div class="workspace-head">
+        <div>
+          <div class="eyebrow">PHOTO & VIDEO CREATOR</div>
+          <h1 id="panelTitle">Create something beautiful</h1>
+          <p id="panelSubtitle">Upload photos, edit them, and make your story.</p>
+        </div>
+        <div class="head-controls">
+          <label class="btn primary upload-label">＋ Upload photos<input type="file" id="photoInput" accept="image/*" multiple hidden></label>
+          <button class="btn ghost" id="addPhotoBtn">Add photo</button>
+        </div>
+      </div>
+
+      <div class="editor-layout">
+        <div class="canvas-column">
+          <div class="canvas-toolbar">
+            <span class="status-dot"></span><span id="canvasStatus">Ready to create</span>
+            <div class="canvas-actions">
+              <button class="icon-btn" id="fitBtn" title="Fit">⛶</button>
+              <button class="icon-btn" id="undoBtn" title="Reset edits">↶</button>
+            </div>
+          </div>
+          <div class="stage-wrap">
+            <div class="stage" id="stage">
+              <div class="empty-state" id="emptyState">
+                <div class="empty-icon">▧</div>
+                <h2>Your canvas is waiting</h2>
+                <p>Choose one or more photos to begin editing.</p>
+                <label class="btn primary upload-label">Choose photos<input type="file" accept="image/*" id="emptyUpload" multiple hidden></label>
+              </div>
+              <canvas id="editorCanvas" width="1200" height="800"></canvas>
+            </div>
+          </div>
+          <div class="filmstrip" id="filmstrip">
+            <div class="filmstrip-label">YOUR PHOTOS <span id="photoCount">0</span></div>
+            <div class="thumbs" id="thumbs"></div>
+          </div>
+        </div>
+
+        <aside class="tools-panel">
+          <div class="panel-tabs">
+            <span class="tab-active" id="activeTabName">Media</span>
+            <span class="muted">EDITING TOOLS</span>
+          </div>
+          <div class="tool-content" id="toolContent">
+            <div class="tool-section">
+              <h3>Start with your photos</h3>
+              <p class="muted">Upload images from your device. You can add multiple photos and switch between them.</p>
+              <label class="dropzone upload-label">
+                <span class="drop-icon">＋</span>
+                <strong>Upload photos</strong>
+                <small>JPG, PNG, WEBP supported</small>
+                <input type="file" id="panelUpload" accept="image/*" multiple hidden>
+              </label>
+            </div>
+            <div class="tool-section">
+              <h3>Quick actions</h3>
+              <div class="quick-grid">
+                <button class="quick-action" data-open="text">T <span>Add text</span></button>
+                <button class="quick-action" data-open="emoji">☺ <span>Add emoji</span></button>
+                <button class="quick-action" data-open="filters">◐ <span>Apply filter</span></button>
+                <button class="quick-action" data-open="music">♫ <span>Add music</span></button>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <input type="file" id="audioInput" accept="audio/*" hidden>
+  <input type="file" id="extraPhotoInput" accept="image/*" multiple hidden>
+
+  <script src="app.js"></script>
+</body>
+</html>
